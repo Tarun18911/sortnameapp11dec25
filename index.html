@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<title>Sort My Name App</title>
+		<style>
+			*{font-size: 50px; text-align:center; margin:auto; font-family:Calibri;}
+			body{background-color:seashell;}
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1>Sort My Name App</h1>
+		<br/>
+		<form onsubmit = "check()">
+			<input type = "text" id = "str" placeholder  = "Enter Some String" />
+			<br/><br/>
+			<input type = "submit" value = "Sort It" />
+		</form>
+			<h2 id = "msg"></h2>
+		<script>
+			function check()
+			{
+				event.preventDefault();
+				let str = document.getElementById("str");
+				let msg = document.getElementById("msg");
+
+				if (str.value === "")
+				{
+					alert("String shud not be empty");
+					msg.innerHTML = "";
+					str.focus();
+					return;
+				}
+
+				if (str.value.trim() === "")
+				{
+					alert("String shud not be blank spaces");
+					msg.innerHTML = "";
+					str.value = "";
+					str.focus();
+					return;
+				}
+
+				let name = str.value;
+				let sname = name.split("").sort().join("");
+				
+				msg.innerHTML = sname;
+			}	
+		</script>
+	</body>
+</html>
